@@ -1,0 +1,102 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="w90PnLJdFRgbwqAU1Y-1">
+    <mxGraphModel dx="1828" dy="954" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="" mermaidData="{&#xa;  &quot;data&quot;: &quot;graph TD\n    %% Источники (Красный)\n    IoT[IoT-датчики / Телеметрия]:::source\n    \n    %% Обработка (Синий)\n    Kafka[Apache Kafka&lt;br/&gt;Топик: raw_events]:::process\n    Spark[Spark Structured Streaming&lt;br/&gt;Event-time, Watermark, Дедупликация]:::process\n    \n    %% Хранение (Зеленый)\n    PG[(PostgreSQL&lt;br/&gt;live_aggregates)]:::storage\n    MinIO[(MinIO / S3&lt;br/&gt;Сырые логи Parquet)]:::storage\n    \n    %% Потребители (Желтый)\n    Dash[Дашборд&lt;br/&gt;Живой мониторинг]:::consumer\n    Batch[Batch-отчеты&lt;br/&gt;Суточные]:::consumer\n\n    %% Связи (Стрелки)\n    IoT --&gt;|Отправка JSON-событий| Kafka\n    Kafka --&gt;|Чтение потока ReadStream| Spark\n    Spark --&gt;|Запись агрегатов JDBC| PG\n    Spark --&gt;|Сохранение сырых логов| MinIO\n    PG --&gt;|Быстрое чтение SELECT| Dash\n    MinIO --&gt;|Тяжелые запросы раз в сутки| Batch\n\n    %% Легенда цветов\n    classDef source fill:#ff9999,stroke:#333,stroke-width:2px;\n    classDef process fill:#99ccff,stroke:#333,stroke-width:2px;\n    classDef storage fill:#99ff99,stroke:#333,stroke-width:2px;\n    classDef consumer fill:#ffff99,stroke:#333,stroke-width:2px;&quot;,&#xa;  &quot;config&quot;: null,&#xa;  &quot;version&quot;: &quot;12&quot;&#xa;}" id="3di9WtzumBjPV8aRNSH3-15">
+          <mxCell connectable="0" parent="1" style="group;transparentBounds=1;editIcon=1;lockedGroup=0;groupPadding=10;" vertex="1">
+            <mxGeometry as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="IoT-датчики / Телеметрия" mermaidId="n:IoT" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ff9999;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="IoT-датчики / Телеметрия" id="3di9WtzumBjPV8aRNSH3-16">
+          <mxCell parent="3di9WtzumBjPV8aRNSH3-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ff9999;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="126" y="120" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Apache Kafka&#xa;Топик: raw_events" mermaidId="n:Kafka" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#99ccff;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Apache Kafka&#xa;Топик: raw_events" id="3di9WtzumBjPV8aRNSH3-17">
+          <mxCell parent="3di9WtzumBjPV8aRNSH3-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#99ccff;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="87" width="152" x="126" y="288" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Spark Structured Streaming&#xa;Event-time, Watermark, Дедупликация" mermaidId="n:Spark" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#99ccff;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Spark Structured Streaming&#xa;Event-time, Watermark, Дедупликация" id="3di9WtzumBjPV8aRNSH3-18">
+          <mxCell parent="3di9WtzumBjPV8aRNSH3-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#99ccff;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="129" width="152" x="126" y="475" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="PostgreSQL&#xa;live_aggregates" mermaidId="n:PG" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#99ff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="PostgreSQL&#xa;live_aggregates" id="3di9WtzumBjPV8aRNSH3-19">
+          <mxCell parent="3di9WtzumBjPV8aRNSH3-15" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#99ff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="108" width="144" x="34" y="715" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="MinIO / S3&#xa;Сырые логи Parquet" mermaidId="n:MinIO" mermaidBaseStyle="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#99ff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="MinIO / S3&#xa;Сырые логи Parquet" id="3di9WtzumBjPV8aRNSH3-20">
+          <mxCell parent="3di9WtzumBjPV8aRNSH3-15" style="html=1;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;strokeWidth=2;whiteSpace=wrap;fillColor=#99ff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;labelWidth=120;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="128" width="144" x="226" y="705" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Дашборд&#xa;Живой мониторинг" mermaidId="n:Dash" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Дашборд&#xa;Живой мониторинг" id="3di9WtzumBjPV8aRNSH3-21">
+          <mxCell parent="3di9WtzumBjPV8aRNSH3-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="30" y="934" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="Batch-отчеты&#xa;Суточные" mermaidId="n:Batch" mermaidBaseStyle="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;" mermaidBaseValue="Batch-отчеты&#xa;Суточные" id="3di9WtzumBjPV8aRNSH3-22">
+          <mxCell parent="3di9WtzumBjPV8aRNSH3-15" style="html=1;whiteSpace=wrap;strokeWidth=2;fillColor=#ffff99;strokeColor=#333;fontColor=#28253D;fontFamily=Recursive;fontSize=14;shadow=1;shadowColor=#000000;shadowOffsetX=4;shadowOffsetY=4;shadowBlur=0;shadowOpacity=6;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" vertex="1">
+            <mxGeometry height="67" width="152" x="222" y="934" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(62, 62, 62));&quot;&gt;Отправка JSON-событий&lt;/span&gt;" mermaidId="e:IoT-&gt;Kafka#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Отправка JSON-событий" id="3di9WtzumBjPV8aRNSH3-23">
+          <mxCell edge="1" parent="3di9WtzumBjPV8aRNSH3-15" source="3di9WtzumBjPV8aRNSH3-16" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="3di9WtzumBjPV8aRNSH3-17">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(62, 62, 62));&quot;&gt;Чтение потока ReadStream&lt;/span&gt;" mermaidId="e:Kafka-&gt;Spark#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Чтение потока ReadStream" id="3di9WtzumBjPV8aRNSH3-24">
+          <mxCell edge="1" parent="3di9WtzumBjPV8aRNSH3-15" source="3di9WtzumBjPV8aRNSH3-17" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="3di9WtzumBjPV8aRNSH3-18">
+            <mxGeometry relative="1" as="geometry">
+              <mxPoint as="offset" />
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(62, 62, 62));&quot;&gt;Запись агрегатов JDBC&lt;/span&gt;" mermaidId="e:Spark-&gt;PG#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Запись агрегатов JDBC" id="3di9WtzumBjPV8aRNSH3-25">
+          <mxCell edge="1" parent="3di9WtzumBjPV8aRNSH3-15" source="3di9WtzumBjPV8aRNSH3-18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.36;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="3di9WtzumBjPV8aRNSH3-19">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="180" y="624" />
+                <mxPoint x="106" y="624" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(62, 62, 62));&quot;&gt;Сохранение сырых логов&lt;/span&gt;" mermaidId="e:Spark-&gt;MinIO#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Сохранение сырых логов" id="3di9WtzumBjPV8aRNSH3-26">
+          <mxCell edge="1" parent="3di9WtzumBjPV8aRNSH3-15" source="3di9WtzumBjPV8aRNSH3-18" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.64;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="3di9WtzumBjPV8aRNSH3-20">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points">
+                <mxPoint x="224" y="624" />
+                <mxPoint x="298" y="624" />
+              </Array>
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(62, 62, 62));&quot;&gt;Быстрое чтение SELECT&lt;/span&gt;" mermaidId="e:PG-&gt;Dash#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Быстрое чтение SELECT" id="3di9WtzumBjPV8aRNSH3-27">
+          <mxCell edge="1" parent="3di9WtzumBjPV8aRNSH3-15" source="3di9WtzumBjPV8aRNSH3-19" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="3di9WtzumBjPV8aRNSH3-21">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <UserObject label="&lt;span style=&quot;background-color: light-dark(rgb(255, 255, 255), rgb(62, 62, 62));&quot;&gt;Тяжелые запросы раз в сутки&lt;/span&gt;" mermaidId="e:MinIO-&gt;Batch#0" mermaidBaseStyle="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=16;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;" mermaidBaseValue="Тяжелые запросы раз в сутки" id="3di9WtzumBjPV8aRNSH3-28">
+          <mxCell edge="1" parent="3di9WtzumBjPV8aRNSH3-15" source="3di9WtzumBjPV8aRNSH3-20" style="edgeStyle=orthogonalEdgeStyle;rounded=1;curved=0;startArrow=none;endArrow=block;endSize=8;jumpStyle=arc;jumpSize=12;strokeColor=#000000;html=1;fontSize=14;labelBackgroundColor=#cccccc;fontFamily=Recursive;fontColor=#28253D;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeWidth=2;targetPerimeterSpacing=4;fontSource=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DRecursive;" target="3di9WtzumBjPV8aRNSH3-22">
+            <mxGeometry relative="1" as="geometry">
+              <Array as="points" />
+            </mxGeometry>
+          </mxCell>
+        </UserObject>
+        <mxCell id="3di9WtzumBjPV8aRNSH3-29" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="ЛЕГЕНДА&lt;div&gt;Красный - источники&lt;/div&gt;&lt;div&gt;Синий - обработка&lt;/div&gt;&lt;div&gt;Зеленый - хранение&lt;/div&gt;&lt;div&gt;Желтый - потребители&lt;/div&gt;" vertex="1">
+          <mxGeometry height="95" width="152" x="384" y="450" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
