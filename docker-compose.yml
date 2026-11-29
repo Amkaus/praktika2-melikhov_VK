@@ -28,7 +28,7 @@ services:
       POSTGRES_PASSWORD: admin
       POSTGRES_DB: monitoring
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
   minio:
     image: pgsty/silo:latest
